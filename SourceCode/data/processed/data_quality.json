@@ -1,0 +1,127 @@
+{
+  "modules": {
+    "P_DEMO": {
+      "rows": 15560,
+      "unique_seqn": 15560,
+      "duplicate_seqn": 0,
+      "columns_read": [
+        "SEQN",
+        "RIAGENDR",
+        "RIDAGEYR",
+        "RIDRETH3",
+        "DMDEDUC2",
+        "WTMECPRP"
+      ]
+    },
+    "P_SLQ": {
+      "rows": 10195,
+      "unique_seqn": 10195,
+      "duplicate_seqn": 0,
+      "columns_read": [
+        "SEQN",
+        "SLD012",
+        "SLD013",
+        "SLQ120"
+      ]
+    },
+    "P_BMX": {
+      "rows": 14300,
+      "unique_seqn": 14300,
+      "duplicate_seqn": 0,
+      "columns_read": [
+        "SEQN",
+        "BMXBMI"
+      ]
+    },
+    "P_PAQ": {
+      "rows": 9693,
+      "unique_seqn": 9693,
+      "duplicate_seqn": 0,
+      "columns_read": [
+        "SEQN",
+        "PAQ650",
+        "PAQ655",
+        "PAD660",
+        "PAQ665",
+        "PAQ670",
+        "PAD675",
+        "PAD680"
+      ]
+    },
+    "P_SMQ": {
+      "rows": 11137,
+      "unique_seqn": 11137,
+      "duplicate_seqn": 0,
+      "columns_read": [
+        "SEQN",
+        "SMQ020",
+        "SMQ040"
+      ]
+    },
+    "P_ALQ": {
+      "rows": 8965,
+      "unique_seqn": 8965,
+      "duplicate_seqn": 0,
+      "columns_read": [
+        "SEQN",
+        "ALQ111",
+        "ALQ121"
+      ]
+    }
+  },
+  "merge": {
+    "P_SLQ": {
+      "rows_after_left_join": 15560,
+      "cardinality": "one_to_one"
+    },
+    "P_BMX": {
+      "rows_after_left_join": 15560,
+      "cardinality": "one_to_one"
+    },
+    "P_PAQ": {
+      "rows_after_left_join": 15560,
+      "cardinality": "one_to_one"
+    },
+    "P_SMQ": {
+      "rows_after_left_join": 15560,
+      "cardinality": "one_to_one"
+    },
+    "P_ALQ": {
+      "rows_after_left_join": 15560,
+      "cardinality": "one_to_one"
+    }
+  },
+  "exclusions": [
+    {
+      "rule": "保留20岁及以上、工作日睡眠时长为2–14小时编码且MEC权重大于0的受访者",
+      "rows_remaining": 6517
+    },
+    {
+      "rule": "完整案例：八个模型输入与MEC权重均有效",
+      "rows_remaining": 4425
+    }
+  ],
+  "feature_missing_before_complete_case": {
+    "RIDAGEYR": 0,
+    "BMXBMI": 591,
+    "sedentary_min": 59,
+    "activity_met_min": 310,
+    "RIAGENDR": 0,
+    "DMDEDUC2": 8,
+    "smoking_status": 4,
+    "alcohol_group": 1771
+  },
+  "analytic_sample": {
+    "rows": 4425,
+    "unique_seqn": 4425,
+    "short_sleep_count": 1625,
+    "adequate_sleep_count": 2800
+  },
+  "known_limitations": [
+    "睡眠时长来自自报的主要睡眠时段，不一定包含小睡；2表示少于3小时，14表示14小时及以上。",
+    "完整案例分析可能产生选择偏差；模型不是医学诊断，也不证明因果关系。",
+    "数据来自美国人群，直接用于中国学生时只作关联参考，需后续本地数据校准。",
+    "运动特征只计算休闲运动，不包括工作、交通活动；久坐与饮酒也为自报。",
+    "描述性比例使用WTMECPRP权重；训练测试指标同时报告未加权个体预测表现。"
+  ]
+}

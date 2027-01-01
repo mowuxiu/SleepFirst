@@ -1,0 +1,214 @@
+{
+  "project": "眠时 SleepFirst",
+  "model_version": "nhanes-logreg-v1",
+  "trained_at_date": "2026-12-17",
+  "data_period": "NHANES 2017-March 2020 pre-pandemic",
+  "target": "工作日主要睡眠时段自报时长少于7小时（SLD012<7）",
+  "features": [
+    "RIDAGEYR",
+    "BMXBMI",
+    "sedentary_min",
+    "activity_met_min",
+    "RIAGENDR",
+    "DMDEDUC2",
+    "smoking_status",
+    "alcohol_group"
+  ],
+  "numeric_features": [
+    "RIDAGEYR",
+    "BMXBMI",
+    "sedentary_min",
+    "activity_met_min"
+  ],
+  "categorical_features": [
+    "RIAGENDR",
+    "DMDEDUC2",
+    "smoking_status",
+    "alcohol_group"
+  ],
+  "sample": {
+    "source_sleep_questionnaire_rows": 10195,
+    "analytic_rows": 4425,
+    "train_rows": 3540,
+    "test_rows": 885,
+    "short_sleep_count": 1625,
+    "short_sleep_rate_unweighted": 0.3672316384180791,
+    "short_sleep_rate_weighted": 0.33780222240262786,
+    "weekday_sleep_mean_weighted": 7.4909859917786035,
+    "weekend_sleep_mean_weighted": 8.19735975292912,
+    "weekly_sleep_mean_weighted": 7.71254040214397
+  },
+  "validation": {
+    "split": "80%/20% stratified random split, random_state=42",
+    "test_unweighted": {
+      "roc_auc": 0.5779230769230769,
+      "pr_auc": 0.4393510418954947,
+      "accuracy": 0.6361581920903955,
+      "sensitivity_recall": 0.052307692307692305,
+      "specificity": 0.975,
+      "brier_score": 0.2286888072902214,
+      "confusion_matrix": {
+        "tn": 546,
+        "fp": 14,
+        "fn": 308,
+        "tp": 17
+      }
+    },
+    "test_survey_weighted": {
+      "roc_auc": 0.6099172076217555,
+      "pr_auc": 0.4243801353995583,
+      "brier_score": 0.21648624274605674
+    },
+    "five_fold_cv_roc_auc_scores": [
+      0.5784835164835165,
+      0.5631153846153847,
+      0.5542527472527473,
+      0.5985714285714285,
+      0.5755549450549451
+    ],
+    "five_fold_cv_roc_auc_mean": 0.5739956043956044,
+    "five_fold_cv_roc_auc_std": 0.01684268107184
+  },
+  "risk_bands": {
+    "method": "全分析样本内模型分数的加权三分位数，仅用于相对比较",
+    "lower_threshold": 0.29246537946755585,
+    "upper_threshold": 0.37782934781566796
+  },
+  "group_audit_in_sample_diagnostic": {
+    "sex": [
+      {
+        "group": "female",
+        "n": 2217,
+        "short_sleep_rate": 0.32386107352277854,
+        "roc_auc_in_sample_diagnostic": 0.5736098903447238
+      },
+      {
+        "group": "male",
+        "n": 2208,
+        "short_sleep_rate": 0.4107789855072464,
+        "roc_auc_in_sample_diagnostic": 0.5611754845522102
+      }
+    ],
+    "age_group": [
+      {
+        "group": "20-34",
+        "n": 985,
+        "short_sleep_rate": 0.3319796954314721,
+        "roc_auc_in_sample_diagnostic": 0.6155851760965951
+      },
+      {
+        "group": "35-49",
+        "n": 1019,
+        "short_sleep_rate": 0.422963689892051,
+        "roc_auc_in_sample_diagnostic": 0.5762188866265764
+      },
+      {
+        "group": "50-64",
+        "n": 1329,
+        "short_sleep_rate": 0.4161023325808879,
+        "roc_auc_in_sample_diagnostic": 0.5611402658414273
+      },
+      {
+        "group": "65+",
+        "n": 1092,
+        "short_sleep_rate": 0.2875457875457875,
+        "roc_auc_in_sample_diagnostic": 0.5866504019779608
+      }
+    ],
+    "race_ethnicity": [
+      {
+        "group": "1.0",
+        "n": 501,
+        "short_sleep_rate": 0.34530938123752497,
+        "roc_auc_in_sample_diagnostic": 0.6082405188213732
+      },
+      {
+        "group": "2.0",
+        "n": 441,
+        "short_sleep_rate": 0.3945578231292517,
+        "roc_auc_in_sample_diagnostic": 0.5614964053553748
+      },
+      {
+        "group": "3.0",
+        "n": 1565,
+        "short_sleep_rate": 0.2977635782747604,
+        "roc_auc_in_sample_diagnostic": 0.6088484654406855
+      },
+      {
+        "group": "4.0",
+        "n": 1233,
+        "short_sleep_rate": 0.46877534468775345,
+        "roc_auc_in_sample_diagnostic": 0.5471829683826831
+      },
+      {
+        "group": "6.0",
+        "n": 473,
+        "short_sleep_rate": 0.3150105708245243,
+        "roc_auc_in_sample_diagnostic": 0.5782583478332919
+      }
+    ]
+  },
+  "limitations": [
+    "睡眠时长来自自报的主要睡眠时段，不一定包含小睡；2表示少于3小时，14表示14小时及以上。",
+    "完整案例分析可能产生选择偏差；模型不是医学诊断，也不证明因果关系。",
+    "数据来自美国人群，直接用于中国学生时只作关联参考，需后续本地数据校准。",
+    "运动特征只计算休闲运动，不包括工作、交通活动；久坐与饮酒也为自报。",
+    "描述性比例使用WTMECPRP权重；训练测试指标同时报告未加权个体预测表现。"
+  ],
+  "source_manifest": [
+    {
+      "module": "P_DEMO",
+      "data_url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_DEMO.XPT",
+      "documentation_url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_DEMO.htm",
+      "local_path": "data\\raw\\P_DEMO.XPT",
+      "bytes": 3614720,
+      "sha256": "2e46c6c26bf77cd8989f64011ace12cbf42c0f3e03414eb59acc5328c8f87913",
+      "source": "CDC/NCHS National Health and Nutrition Examination Survey (NHANES), 2017-March 2020 pre-pandemic"
+    },
+    {
+      "module": "P_SLQ",
+      "data_url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_SLQ.XPT",
+      "documentation_url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_SLQ.htm",
+      "local_path": "data\\raw\\P_SLQ.XPT",
+      "bytes": 777200,
+      "sha256": "6eb2495efaefddbebe9b39cf2f1fe8d8ce904d80addc1c5da62540921461ae2b",
+      "source": "CDC/NCHS National Health and Nutrition Examination Survey (NHANES), 2017-March 2020 pre-pandemic"
+    },
+    {
+      "module": "P_BMX",
+      "data_url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_BMX.XPT",
+      "documentation_url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_BMX.htm",
+      "local_path": "data\\raw\\P_BMX.XPT",
+      "bytes": 2520640,
+      "sha256": "7038d0da3169420a4a3cbaec09ac586a701b38e1c7b925431b60e13ac24fed66",
+      "source": "CDC/NCHS National Health and Nutrition Examination Survey (NHANES), 2017-March 2020 pre-pandemic"
+    },
+    {
+      "module": "P_PAQ",
+      "data_url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_PAQ.XPT",
+      "documentation_url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_PAQ.htm",
+      "local_path": "data\\raw\\P_PAQ.XPT",
+      "bytes": 1321440,
+      "sha256": "d0e13cebf96181949e983ab58d14c58689e801e8711d366d2b5daab3c7b9ee65",
+      "source": "CDC/NCHS National Health and Nutrition Examination Survey (NHANES), 2017-March 2020 pre-pandemic"
+    },
+    {
+      "module": "P_SMQ",
+      "data_url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_SMQ.XPT",
+      "documentation_url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_SMQ.htm",
+      "local_path": "data\\raw\\P_SMQ.XPT",
+      "bytes": 1428560,
+      "sha256": "29b7f6c59ab570c042c866312f0eb4329009e85fadbda6f9427a8bf31ecb3a3f",
+      "source": "CDC/NCHS National Health and Nutrition Examination Survey (NHANES), 2017-March 2020 pre-pandemic"
+    },
+    {
+      "module": "P_ALQ",
+      "data_url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_ALQ.XPT",
+      "documentation_url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_ALQ.htm",
+      "local_path": "data\\raw\\P_ALQ.XPT",
+      "bytes": 719360,
+      "sha256": "feb3f25e06c6a3627d5699523d26e2ff82a4767109b15665e9eae93b3b38e722",
+      "source": "CDC/NCHS National Health and Nutrition Examination Survey (NHANES), 2017-March 2020 pre-pandemic"
+    }
+  ]
+}

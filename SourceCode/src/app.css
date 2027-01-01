@@ -1,0 +1,114 @@
+.btn-primary,
+.btn-secondary,
+.btn-quiet,
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  border-radius: 0.85rem;
+  padding: 0.7rem 1.05rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+  cursor: pointer;
+}
+
+.btn-primary {
+  color: #f9faf5;
+  background: #315c57;
+  border: 1px solid #315c57;
+}
+.btn-primary:hover { background: #264b47; border-color: #264b47; }
+.btn-primary:active, .btn-secondary:active, .btn-quiet:active { transform: translateY(1px); }
+
+.btn-secondary {
+  color: #31544e;
+  background: #fcfcf8;
+  border: 1px solid #cbd3ca;
+}
+.btn-secondary:hover { background: #edf1e9; border-color: #aebbb0; }
+
+.btn-quiet {
+  color: #53675f;
+  background: transparent;
+  border: 1px solid transparent;
+}
+.btn-quiet:hover { background: #edf1e9; }
+
+.icon-button {
+  width: 2.5rem;
+  min-height: 2.5rem;
+  padding: 0;
+  color: #66776e;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 999px;
+}
+.icon-button:hover { background: #edf1e9; color: #315c57; }
+
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible,
+.btn-quiet:focus-visible,
+.icon-button:focus-visible,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(49, 92, 87, 0.28);
+  outline-offset: 3px;
+}
+
+.field-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: #4c5f56;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.field-input {
+  width: 100%;
+  min-height: 2.85rem;
+  border: 1px solid #cfd6cd;
+  border-radius: 0.8rem;
+  background: #fffffc;
+  color: #253c35;
+  padding: 0.7rem 0.85rem;
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+.field-input::placeholder { color: #98a198; }
+.field-input:focus { border-color: #6c8d83; }
+
+.card {
+  border: 1px solid #dde2da;
+  border-radius: 1.35rem;
+  background: #fcfcf8;
+  box-shadow: 0 2px 10px rgba(35, 54, 47, 0.025);
+}
+
+.section-title {
+  color: #263a34;
+  font-size: 1.05rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+
+.muted-copy { color: #6f7c74; line-height: 1.75; }
+
+.text-balance { text-wrap: balance; }
+
+::selection { background: #d9e4d5; color: #20322d; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
